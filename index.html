@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saloni Pandey | My Whole Universe ❤️</title>
+    <!-- Premium Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:wght=300;400;600&family=Playfair+Display:ital,wght=0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: #05010a;
+            color: #fff;
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        #ambient-canvas {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Top Menu Bar Navigation */
+        .luxury-nav {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            background: rgba(11, 4, 20, 0.7);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border-bottom: 1px solid rgba(255, 42, 95, 0.2);
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            padding: 15px 10px;
+            z-index: 1500;
+        }
+
+        .nav-link {
+            background: transparent;
+            border: none;
+            color: #bfaecf;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            cursor: pointer;
+            padding: 8px 18px;
+            border-radius: 50px;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+
+        .nav-link.active, .nav-link:hover {
+            color: #fff;
+            background: linear-gradient(135deg, #7928ca, #ff2a5f);
+            box-shadow: 0 4px 15px rgba(255, 42, 95, 0.4);
+        }
+
+        /* Global Music Jukebox Floating Panel */
+        .music-center {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: rgba(15, 5, 25, 0.85);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 42, 95, 0.3);
+            padding: 10px 18px;
+            border-radius: 100px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: floatingDock 4s ease-in-out infinite;
+        }
+
+        .music-info {
+            font-size: 0.75rem;
+            color: #ffb3c6;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .music-controls {
+            display: flex;
+            gap: 8px;
+        }
+
+        .track-btn {
+            background: linear-gradient(135deg, #7928ca, #ff2a5f);
+            color: white;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+            font-size: 0.8rem;
+        }
+
+        .stop-btn {
+            background: #1c0a2e;
+            border: 1px solid #ff2a5f;
+            font-size: 0.7rem;
+        }
+
+        .track-btn:active, .track-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Responsive View Switcher Pages */
+        .page-view {
+            position: absolute;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            padding-top: 80px;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            transform: scale(0.97);
+            transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .page-view.active-page {
+            display: flex;
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Home Page Text Styles */
+        .glowing-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #fff 20%, #ff758f 60%, #ff2a5f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: textShine 4s linear infinite;
+        }
+
+        .hero-tagline {
+            font-size: 0.85rem;
+            letter-spacing: 5px;
+            color: #9a8fa8;
+            text-transform: uppercase;
+            margin-top: 30px;
+        }
+
+        /* Cinematic Photo Reel Video Edit Style */
+        .slider-section {
+            width: 100%;
+            overflow: hidden;
+            padding: 20px 0;
+        }
+
+        .slider-track {
+            display: flex;
+            width: calc(280px * 12);
+            animation: scrollVideo 22s linear infinite;
+            gap: 25px;
+        }
+
+        .slide-card {
+            width: 255px;
+            height: 380px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 42, 95, 0.2);
+            border-radius: 20px;
+            padding: 8px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 25px 45px rgba(0,0,0,0.6);
+        }
+
+        .slide-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 14px;
+        }
+
+        /* Diary Parchment Container Grid */
+        .luxury-letter-box {
+            max-width: 720px;
+            width: 90%;
+            background: linear-gradient(135deg, rgba(25, 12, 40, 0.95), rgba(12, 5, 25, 0.98));
+            border: 1px solid rgba(255, 42, 95, 0.3);
+            padding: 35px 20px;
+            border-radius: 24px;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.8);
+        }
+
+        .letter-scroll-container {
+            max-height: 460px;
+            overflow-y: auto;
+            text-align: left;
+            padding: 22px;
+            background: rgba(0, 0, 0, 0.5);
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .letter-scroll-container::-webkit-scrollbar { width: 4px; }
+        .letter-scroll-container::-webkit-scrollbar-thumb { background: #ff2a5f; border-radius: 10px; }
+
+        .letter-content {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.25rem;
+            line-height: 2.3;
+            color: #eae5ff;
+        }
+
+        /* Grand Magic Screen System */
+        .magic-title {
+            font-family: 'Alex Brush', cursive;
+            font-size: 5rem;
+            color: #ff2a5f;
+            margin-bottom: 25px;
+            text-shadow: 0 0 25px rgba(255, 42, 95, 0.7);
+        }
+
+        .magic-text {
+            font-size: 1.35rem;
+            line-height: 2;
+            color: #e5dfff;
+            max-width: 650px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 35px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 42, 95, 0.15);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+        }
+
+        #magic-hearts-layer {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            pointer-events: none;
+            z-index: 2500;
+        }
+
+        .magical-sparkle {
+            position: absolute;
+            color: #ff758f;
+            opacity: 0;
+            animation: particleUp linear forwards;
+        }
+
+        /* Advanced Layout Keyframes */
+        @keyframes scrollVideo {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(-280px * 6)); }
+        }
+
+        @keyframes textShine {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes floatingDock {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        @keyframes particleUp {
+            0% { transform: translateY(105vh) scale(0) rotate(0deg); opacity: 0; }
+            15% { opacity: 0.9; }
+            85% { opacity: 0.4; }
+            100% { transform: translateY(-10vh) scale(1.6) rotate(360deg); opacity: 0; }
+        }
+
+        @media (max-width: 768px) {
+            .glowing-name { font-size: 2.6rem; }
+            .magic-title { font-size: 3.5rem; }
+            .letter-content { font-size: 1.15rem; line-height: 2.1; }
+            .luxury-letter-box { width: 95%; padding: 20px 10px; }
+            .luxury-nav { gap: 4px; }
+            .nav-link { font-size: 0.72rem; padding: 6px 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="ambient-canvas"></canvas>
+    <div id="magic-hearts-layer"></div>
+
+    <!-- Multi-Page Luxury Header Nav -->
+    <nav class="luxury-nav">
+        <button class="nav-link active" onclick="switchPage('home')">Home 🏠</button>
+        <button class="nav-link" onclick="switchPage('gallery')">Cinema 🎬</button>
+        <button class="nav-link" onclick="switchPage('diary')">Diary 📖</button>
+        <button class="nav-link" onclick="switchPage('magic')">Magic ✨</button>
+    </nav>
+
+    <!-- Global Sound Tracking Engine Jukebox -->
+    <div class="music-center">
+        <span class="music-info" id="current-track-lbl">🎵 Jukebox:</span>
+        <div class="music-controls">
+            <button class="track-btn" onclick="playPremiumTrack(1)" title="I Wanna Be Yours">1</button>
+            <button class="track-btn" onclick="playPremiumTrack(2)" title="Love Story">2</button>
+            <button class="track-btn" onclick="playPremiumTrack(3)" title="Golden Brown">3</button>
+            <button class="track-btn stop-btn" onclick="stopMusic()">⏹️</button>
+        </div>
+    </div>
+
+    <!-- ================= PAGE 1: HOME ================= -->
+    <div id="page-home" class="page-view active-page">
+        <h1 class="glowing-name">Saloni Pandey</h1>
+        <p class="hero-tagline">You are the center of my cosmic universe ✨</p>
+    </div>
+
+    <!-- ================= PAGE 2: CINEMATIC REAL PHOTOS REEL ================= -->
+    <div id="page-gallery" class="page-view">
+        <div class="slider-section">
+            <div class="slider-track">
+                <!-- Fallback picsum system stays on if folder names aren't properly captured local -->
+                <div class="slide-card"><img src="1000059319.jpg" alt="Saloni 1" onerror="this.src='https://picsum.photos/400/600?random=1'"></div>
+                <div class="slide-card"><img src="1000059317.jpg" alt="Saloni 2" onerror="this.src='https://picsum.photos/400/600?random=2'"></div>
+                <div class="slide-card"><img src="1000059318.jpg" alt="Saloni 3" onerror="this.src='https://picsum.photos/400/600?random=3'"></div>
+                <div class="slide-card"><img src="1000059315.jpg" alt="Saloni 4" onerror="this.src='https://picsum.photos/400/600?random=4'"></div>
+                <div class="slide-card"><img src="1000059316.jpg" alt="Saloni 5" onerror="this.src='https://picsum.photos/400/600?random=5'"></div>
+                <div class="slide-card"><img src="1000059314.jpg" alt="Saloni 6" onerror="this.src='https://picsum.photos/400/600?random=6'"></div>
+                
+                <div class="slide-card"><img src="1000059319.jpg" alt="Saloni 1" onerror="this.src='https://picsum.photos/400/600?random=1'"></div>
+                <div class="slide-card"><img src="1000059317.jpg" alt="Saloni 2" onerror="this.src='https://picsum.photos/400/600?random=2'"></div>
+                <div class="slide-card"><img src="1000059318.jpg" alt="Saloni 3" onerror="this.src='https://picsum.photos/400/600?random=3'"></div>
+                <div class="slide-card"><img src="1000059315.jpg" alt="Saloni 4" onerror="this.src='https://picsum.photos/400/600?random=4'"></div>
+                <div class="slide-card"><img src="1000059316.jpg" alt="Saloni 5" onerror="this.src='https://picsum.photos/400/600?random=5'"></div>
+                <div class="slide-card"><img src="1000059314.jpg" alt="Saloni 6" onerror="this.src='https://picsum.photos/400/600?random=6'"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= PAGE 3: DIARY SCROLL BOX ================= -->
+    <div id="page-diary" class="page-view">
+        <div class="luxury-letter-box">
+            <div class="letter-scroll-container">
+                <p class="letter-content">
+                    <b>Saloni</b>, mujhe tumse bohot jada pyaar hai... 💖 Tum meri favorite person ho! Tum hi ek ho jo mujhe truely samjhti ho. Aur itni sunder ho ki kya batao! 😍 Tum bohot unique ho, ek dum <i>unique lady</i>... ✨ Mujhe tumse bohot jada hi pyaar hai, hamesha pure din tumhare hi bare mai sochta rehta hoon. I love you truly, deeply, and forever! ♾️❤️
+                    <br><br>
+                    <!-- YAHAN Niche apna bacha hua bhari 30,000 text story paste kar dena -->
+                    
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= PAGE 4: IMMERSIVE MAGIC SHOWROOM ================= -->
+    <div id="page-magic" class="page-view">
+        <h2 class="magic-title">Happy Birthday in Advance! 🎂</h2>
+        <div class="magic-text">
+            To my beautiful queen, <b>Saloni Pandey</b>! 👑<br>
+            Mark Your Special Calendar: <b>25th July</b>! 🥳🎉<br><br>
+            "Tum jaisi ho, bas waisi hi rehna. Mere dil ki har ek beat par sirf tumhara naam likha hai. I Love You Truly... 🥰💖✨"
+        </div>
+    </div>
+
+    <!-- Both offline and online streaming audio system synced -->
+    <audio id="track-1" src="song1.mp3" preload="auto" loop></audio>
+    <audio id="track-2" src="song2.mp3" preload="auto" loop></audio>
+    <audio id="track-3" src="song3.mp3" preload="auto" loop></audio>
+
+    <script>
+        const fallbackUrls = {
+            1: "https://pub-c5e31b5cdafb419a864d69bb93945a6d.r2.dev/Arctic%20Monkeys%20-%20Do%20I%20Wanna%20Know%20(Official%20Audio).mp3",
+            2: "https://pub-c5e31b5cdafb419a864d69bb93945a6d.r2.dev/Taylor%20Swift%20-%20Love%20Story.mp3",
+            3: "https://pub-c5e31b5cdafb419a864d69bb93945a6d.r2.dev/The%20Stranglers%20-%20Golden%20Brown.mp3"
+        };
+
+        function switchPage(pageId) {
+            document.querySelectorAll('.page-view').forEach(p => { p.classList.remove('active-page'); });
+            document.querySelectorAll('.nav-link').forEach(btn => { btn.classList.remove('active'); });
+
+            const targetPage = document.getElementById('page-' + pageId);
+            targetPage.style.display = 'flex';
+            
+            setTimeout(() => { targetPage.classList.add('active-page'); }, 50);
+            event.currentTarget.classList.add('active');
+
+            if (pageId === 'magic') {
+                for (let i = 0; i < 40; i++) { setTimeout(spawnGlowElement, i * 60); }
+            }
+        }
+
+        const canvas = document.getElementById('ambient-canvas');
+        const ctx = canvas.getContext('2d');
+        let particleArray = [];
+
+        function handleResize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+        window.addEventListener('resize', handleResize);
+        handleResize();
+
+        class BokehParticle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.radius = Math.random() * 2.2 + 0.5;
+                this.vx = Math.random() * 0.3 - 0.15;
+                this.vy = Math.random() * -0.4 - 0.1;
+                this.alpha = Math.random() * 0.5 + 0.1;
+            }
+            update() {
+                this.x += this.vx; this.y += this.vy;
+                if (this.y < -10) { this.y = canvas.height + 10; this.x = Math.random() * canvas.width; }
+            }
+            draw() {
+                ctx.save(); ctx.globalAlpha = this.alpha;
+                ctx.fillStyle = 'rgba(255, 42, 95, 0.35)';
+                ctx.beginPath(); ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fill(); ctx.restore();
+            }
+        }
+
+        for (let i = 0; i < 40; i++) { particleArray.push(new BokehParticle()); }
+        function renderLoop() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particleArray.length; i++) { particleArray[i].update(); particleArray[i].draw(); }
+            requestAnimationFrame(renderLoop);
+        }
+        renderLoop();
+
+        let activeAudio = null;
+        const trackLabels = { 1: "I Wanna Be Yours 🎵", 2: "Love Story 📖❤️", 3: "Golden Brown 🌟" };
+
+        function playPremiumTrack(id) {
+            const chosenAudio = document.getElementById('track-' + id);
+            if (activeAudio && activeAudio !== chosenAudio) { activeAudio.pause(); activeAudio.currentTime = 0; }
+            
+            // Cross-origin safe setup toggle
+            const tryPlay = () => {
+                chosenAudio.play().then(() => {
+                    activeAudio = chosenAudio;
+                    document.getElementById('current-track-lbl').innerHTML = `▶️ ${trackLabels[id]}`;
+                }).catch(e => {
+                    // Failover system link injector
+                    if (chosenAudio.src !== fallbackUrls[id]) {
+                        chosenAudio.src = fallbackUrls[id];
+                        chosenAudio.load();
+                        chosenAudio.play().then(() => {
+                            activeAudio = chosenAudio;
+                            document.getElementById('current-track-lbl').innerHTML = `▶️ ${trackLabels[id]}`;
+                        });
+                    }
+                });
+            };
+            tryPlay();
+        }
+
+        function stopMusic() {
+            if (activeAudio) { activeAudio.pause(); activeAudio.currentTime = 0; activeAudio = null; }
+            document.getElementById('current-track-lbl').innerHTML = `⏹️ Stopped`;
+        }
+
+        function spawnGlowElement() {
+            const layer = document.getElementById('magic-hearts-layer');
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('magical-sparkle');
+            const romanticGlyphs = ['❤️', '✨', '💖', '👑', '🌸', '🎈', '🎂'];
+            sparkle.innerHTML = romanticGlyphs[Math.floor(Math.random() * romanticGlyphs.length)];
+            sparkle.style.left = Math.random() * 100 + 'vw';
+            sparkle.style.fontSize = Math.random() * 22 + 15 + 'px';
+            sparkle.style.animationDuration = Math.random() * 2 + 3 + 's';
+            layer.appendChild(sparkle);
+            setTimeout(() => { sparkle.remove(); }, 4500);
+        }
+        setInterval(spawnGlowElement, 1800);
+    </script>
+</body>
+</html>
